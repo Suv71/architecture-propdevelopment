@@ -1,0 +1,69 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-develop
+  namespace: develop
+subjects:
+- kind: ServiceAccount
+  name: developer
+  apiGroup: ""
+roleRef:
+  kind: Role
+  name: develop-reader
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-prod
+  namespace: prod
+subjects:
+- kind: ServiceAccount
+  name: support
+  apiGroup: ""
+roleRef:
+  kind: Role
+  name: prod-reader
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: write-develop
+  namespace: develop
+subjects:
+- kind: ServiceAccount
+  name: devops
+  apiGroup: ""
+roleRef:
+  kind: Role
+  name: develop-writer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: write-prod
+  namespace: prod
+subjects:
+- kind: ServiceAccount
+  name: devops
+  apiGroup: ""
+roleRef:
+  kind: Role
+  name: prod-writer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-secure
+  namespace: secure
+subjects:
+- kind: ServiceAccount
+  name: security
+  apiGroup: ""
+roleRef:
+  kind: Role
+  name: secrets-reader
+  apiGroup: rbac.authorization.k8s.io
