@@ -1,0 +1,80 @@
+# Конфигурация ролей Kubernetes для PropDevelopment
+# 
+# Этот файл содержит определения ролей для различных окружений
+# и уровней доступа в системе PropDevelopment
+
+---
+# Роль для чтения в develop окружении
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: develop
+  name: develop-reader
+  labels:
+    app: propdevelopment
+    environment: development
+    access-level: read-only
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"]
+---
+# Роль для записи в develop окружении
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: develop
+  name: develop-writer
+  labels:
+    app: propdevelopment
+    environment: development
+    access-level: read-write
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["create", "update", "delete", "get", "list", "watch"]
+---
+# Роль для записи в prod окружении
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: prod
+  name: prod-writer
+  labels:
+    app: propdevelopment
+    environment: production
+    access-level: read-write
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["create", "update", "delete", "get", "list", "watch"]
+---
+# Роль для чтения в prod окружении
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: prod
+  name: prod-reader
+  labels:
+    app: propdevelopment
+    environment: production
+    access-level: read-only
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"]
+---
+# Роль для доступа к секретам в защищенном окружении
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: secure
+  name: secrets-reader
+  labels:
+    app: propdevelopment
+    environment: secure
+    access-level: secrets-access
+rules:
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["get", "list"] 
